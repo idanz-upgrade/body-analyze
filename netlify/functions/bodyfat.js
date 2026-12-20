@@ -1,5 +1,7 @@
 // Body-fat estimate from one photo + sex, age, height, weight.
 // Used by the UPGRADE body-fat calculator page (bodyfat.html). Separate from analyze.js, which stays as it is.
+import * as REFS from '../lib/bodyfat-refs.js';
+
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`;
 
@@ -62,7 +64,9 @@ export const handler = async (event) => {
 
   const bmi = (weight / Math.pow(height / 100, 2)).toFixed(1);
 
-  const prompt = `Act as a strict, professional body composition judge. Estimate the body fat percentage of the adult in the photo.
+  const prompt = `Act as a strict, professional body composition judge. Estimate the body fat percentage of the adult in the SECOND image.
+
+The FIRST image is a reference strip: six bodies in a row, numbered 1 to 6 from left to right, leanest to heaviest. Their ranges are listed below. Compare the person directly with these six bodies.
 
 Person: ${sex}, age ${age}, height ${height} cm, weight ${weight} kg (BMI ${bmi}).
 
@@ -70,7 +74,7 @@ ${SCALE[sex]}
 
 How to decide:
 1. Look at the photo first: stomach, waist and love handles, chest, arms, visible muscle lines.
-2. Choose which of the six reference bodies is the closest. That is the main decision.
+2. Choose which of the six reference bodies in the first image looks the most like the person. That is the main decision, and "percent" must fall inside that body's range or at most 1 point outside it.
 3. Then place the person inside that range (or one step from it) using the details: a high BMI together with a soft look supports the upper part of the range; a high BMI together with clear muscle lines means muscle, not fat, so do not raise the estimate; older age with the same look usually means slightly more fat.
 4. Do not be optimistic. Lighting, a pump and posing make people look 2-3 points leaner than they are. When unsure between two bodies, choose the higher one.
 
@@ -94,7 +98,7 @@ Write the reasons in simple Hebrew, addressed to the person in neutral wording, 
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        contents: [{ parts: [{ inline_data: { mime_type: mediaType || 'image/jpeg', data: image } }, { text: prompt }] }],
+        contents: [{ parts: [{ inline_data: { mime_type: 'image/jpeg', data: REFS[sex] } }, { inline_data: { mime_type: mediaType || 'image/jpeg', data: image } }, { text: prompt }] }],
         generationConfig: { temperature: 0.1, maxOutputTokens: 4000 },
       }),
     });
