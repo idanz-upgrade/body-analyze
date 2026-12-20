@@ -72,7 +72,8 @@ How to decide:
 1. Look at the photo first: stomach, waist and love handles, chest, arms, visible muscle lines.
 2. Choose which of the six reference bodies is the closest. That is the main decision.
 3. Then place the person inside that range (or one step from it) using the details: a high BMI together with a soft look supports the upper part of the range; a high BMI together with clear muscle lines means muscle, not fat, so do not raise the estimate; older age with the same look usually means slightly more fat.
-4. Do not be optimistic. Lighting, a pump and posing make people look 2-3 points leaner than they are. When unsure between two bodies, choose the higher one.
+4. Women above body 3: soft tissue on the hips, thighs, upper arms and lower stomach counts more than a flat-looking stomach in a front photo. If any of these look soft, do not stay at body 3.
+5. Do not be optimistic. Lighting, a pump and posing make people look 2-3 points leaner than they are. When unsure between two bodies, choose the higher one.
 
 Refuse instead of guessing:
 - If the photo does not show a person's torso clearly enough (clothes covering it, too dark, not a person), answer {"error":"no_body"}.
