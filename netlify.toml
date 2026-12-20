@@ -11,3 +11,8 @@
   from = "/health"
   to = "/.netlify/functions/analyze"
   status = 200
+
+[[redirects]]
+  from = "/bodyfat-analyze"
+  to = "/.netlify/functions/bodyfat"
+  status = 200
