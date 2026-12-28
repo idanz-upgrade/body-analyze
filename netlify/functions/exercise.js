@@ -186,7 +186,7 @@ const PROMPT = `These 4 stills, in order, come from one gym video of a single se
 Do not describe or identify the person.
 Say "high" only when equipment and movement both leave no real doubt. Give up to 3 options, most likely first. For each:
 - name: the line from the list, without the brackets. If nothing there fits, the everyday Hebrew gym name
-- key: dip (bars or machine), pushup, bench (any chest press), press_up (shoulder press), pulldown (also chin-up), row, squat, lunge (also split squat, step-up, one-leg squat), leg_press, deadlift (the weight goes back to the floor on every rep, knees clearly bent at the bottom), rdl (Romanian: the weight stays off the floor, knees almost straight, hips go back; also good morning), hip_thrust, curl, pushdown (elbow extension with a cable in front of the body), over_ext (elbow extension overhead or lying), leg_ext, leg_curl, lateral (arm raised to the side), pullover, rear_fly (arm opens across the front of the body), cross_ext (one-arm cable elbow extension across the body), fly (chest fly), or other
+- key: dip (bars or machine), pushup, bench (any chest press), press_up (shoulder press), pulldown (also chin-up), row, squat, lunge (also split squat, step-up, one-leg squat), leg_press, deadlift, rdl (also good morning), hip_thrust, curl, pushdown (elbow extension with a cable in front of the body), over_ext (elbow extension overhead or lying), leg_ext, leg_curl, lateral (arm raised to the side), pullover, rear_fly (arm opens across the front of the body), cross_ext (one-arm cable elbow extension across the body), fly (chest fly), or other
 - hands: step 1 in up to 4 Hebrew words
 If no strength exercise is visible, answer {"options":[]}.
 Answer only with JSON: {"confidence":"high|medium|low","options":[{"name":"","key":"","hands":""}]}
@@ -201,7 +201,7 @@ export const clean = (raw) => {
 };
 const ask = async (images) => {
   const res = await fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [...images.map((data) => ({ inline_data: { mime_type: 'image/jpeg', data } })), { text: PROMPT }] }], generationConfig: { temperature: 0.1, maxOutputTokens: 4000, responseMimeType: 'application/json' } }) });
-  if (!res.ok) { const e = new Error(`status ${res.status}`); e.final = res.status < 500 && res.status !== 429; throw e; }
+  if (!res.ok) { const e = new Error(`status ${res.status}`); e.final = res.status < 500; // 429 too: the body-fat calculator shares this quota, so never press on it throw e; }
   const text = ((await res.json()).candidates?.[0]?.content?.parts || []).find((p) => p.text && !p.thought)?.text || '';
   return clean(JSON.parse(text.match(/\{[\s\S]*\}/)?.[0] || ''));
 };
