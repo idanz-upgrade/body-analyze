@@ -199,9 +199,10 @@ export const clean = (raw) => {
     .slice(0, 3).map((o) => ({ name: o.name.trim().slice(0, 40), key: KEYS.includes(o.key) ? o.key : 'other', hands: typeof o.hands === 'string' ? o.hands.trim().slice(0, 30) : '' }));
   return { confidence: ['high', 'medium', 'low'].includes(raw?.confidence) ? raw.confidence : 'low', options };
 };
+// A full quota (429) is final too: the body-fat calculator shares it, so never press on it.
 const ask = async (images) => {
   const res = await fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [...images.map((data) => ({ inline_data: { mime_type: 'image/jpeg', data } })), { text: PROMPT }] }], generationConfig: { temperature: 0.1, maxOutputTokens: 4000, responseMimeType: 'application/json' } }) });
-  if (!res.ok) { const e = new Error(`status ${res.status}`); e.final = res.status < 500; // 429 too: the body-fat calculator shares this quota, so never press on it throw e; }
+  if (!res.ok) { const e = new Error(`status ${res.status}`); e.final = res.status < 500; throw e; }
   const text = ((await res.json()).candidates?.[0]?.content?.parts || []).find((p) => p.text && !p.thought)?.text || '';
   return clean(JSON.parse(text.match(/\{[\s\S]*\}/)?.[0] || ''));
 };
