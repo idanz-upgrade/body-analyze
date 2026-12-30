@@ -2,7 +2,7 @@
 // visits {random visit id: {src, steps: {event: time}}}, removed after 30 days. No name, phone, IP, photo or result is saved. Reading the numbers needs a key that is kept only on Idan's computer.
 import { createHash, timingSafeEqual } from 'node:crypto';
 
-export const EVENTS = ['bf_open', 'bf_result', 'bf_guide', 'bf_wa', 'g_open', 'g_play', 'g_end', 'g_wa', 't_open', 't_bf', 't_goals', 't_men', 't_women', 't_wa', 'bf_goals', 'g_bf', 'g_goals', 'go_open', 'go_result', 'go_bf', 'go_guide', 'go_wa', 't_set', 's_open', 's_pick', 's_go', 's_result', 's_known', 's_none', 's_error', 's_wa'];
+export const EVENTS = ['bf_open', 'bf_result', 'bf_guide', 'bf_wa', 'g_open', 'g_play', 'g_end', 'g_wa', 't_open', 't_bf', 't_goals', 't_men', 't_women', 't_wa', 'bf_goals', 'g_bf', 'g_goals', 'go_open', 'go_result', 'go_bf', 'go_guide', 'go_wa', 't_set', 's_open', 's_pick', 's_go', 's_result', 's_known', 's_none', 's_error', 's_wa', 's_goals', 's_guide'];
 const READ_KEY_SHA256 = '693c029e70ff325cb2f77694cc8d0730a8e528645e6f28ebff2da807907da572'; // a hash, not the key itself
 const ORIGIN = 'https://venerable-creponne-f38e84.netlify.app';
 
